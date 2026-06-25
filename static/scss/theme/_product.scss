@@ -879,6 +879,9 @@
 }
 .cart_inner{
 	.table{
+		.shipping_area td{
+   			border-top: none !important;
+		}
 		thead{
 			tr{
 				th{

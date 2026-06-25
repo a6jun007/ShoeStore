@@ -24,7 +24,7 @@
 							</div>
 							<div class="col-lg-7">
 								<div class="banner-img">
-									<img class="img-fluid" src="{% static 'img/banner/banner-img.png' %}" alt="">
+									<img class="img-fluid" src="{% static 'img/bannner.png' %}" alt="">
 								</div>
 							</div>
 						</div>
@@ -200,7 +200,7 @@
 								</a>
 								<div class="prd-bottom">
 
-									<a href="" class="social-info">
+									<a href="{% url 'add_cart' product.id %}" class="social-info">
 										<span class="ti-bag"></span>
 										<p class="hover-text">add to bag</p>
 									</a>

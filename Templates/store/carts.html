@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!--================Cart Area =================-->
+    <div style="height:150px;"></div>
+    {% if not cart_items %}
+    <div class="container">
+        <div class="text-center">
+            <img class="img-fluid" src="{% static 'img/emptycart.gif' %}" alt="" style=" width: 300px; padding-right: 60px;">
+            <div style="height:20px;"></div>
+            <h2>Your cart is empty!</h2>
+            <div style="height:10px;"></div>
+            <a href="{% url 'store' %}" class="btn btn-primary">Continue shopping</a>
+        </div>
+    </div>
+    <div style="height:220px;"></div>
+    {% else %}
+    <section class="cart_area">
+        <div class="container">
+            <div class="cart_inner">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cart_item in cart_items %}
+                            <tr>
+                                <td>
+                                    <a href="{{ cart_item.product.get_url }}" class="text-dark text-decoration-none">
+                                    <div class="media">
+                                            <div class="d-flex">
+                                                <img src="{{ cart_item.product.images.url }}" class="img-fluid border-0" style="width:100px;">
+                                            </div>
+                                            <div class="media-body">
+                                                <p>{{ cart_item.product.product_name }}</p>
+                                            </div>
+                                        
+                                    </div>
+                                    </a>
+                                </td>
+                                <td>
+                                    <h5>₹{{ cart_item.product.price }}.00</h5>
+                                </td>
+                                <td>
+                                    <div class="product_count">
+                                        <input type="text" name="qty" id="sst" maxlength="12" value="{{ cart_item.quantity }}" title="Quantity:"
+                                            class="input-text qty">
+                                        <button onclick="window.location.href='{% url 'add_cart' cart_item.product.id %}'" class="increase items-count" type="button"><i class="lnr lnr-chevron-up"></i></button>
+                                        <button onclick="window.location.href='{% url 'remove_cart' cart_item.product.id %}'"
+                                            class="reduced items-count" type="button"><i class="lnr lnr-chevron-down"></i></button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h5>₹{{ cart_item.subtotal }}.00</h5>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            <tr>
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    <h5>Subtotal</h5>
+                                </td>
+                                <td>
+                                    <h5>₹{{ total }}.00</h5>
+                                </td>
+                                <tr class="shipping_area">
+                                    <td class="border-0 py-1">
+
+                                    </td>
+                                    <td class="border-0 py-1">
+
+                                    </td>
+                                    <td class="border-0 py-1">
+                                        <h5>Shpping charges</h5>
+                                    </td>
+                                    <td class="border-0 py-1">
+                                        <h5 style="color: green;">
+                                            Free
+                                        </h5>
+                                    </td>
+                                </tr>
+                                
+                            </tr>
+                            <tr class="shipping_area">
+                                <td class="border-0">
+
+                                </td>
+                                <td class="border-0">
+
+                                </td>
+                                <td class="border-0">
+                                    <h5>Shipping</h5>
+                                </td>
+                                <td class="border-0">
+                                    <div class="shipping_box">
+                                        <input type="text" placeholder="Postcode/Zipcode">
+                                        <a class="gray_btn" href="#">Update Details</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="out_button_area">
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    <div class="checkout_btn_inner d-flex align-items-center">
+                                        <a class="gray_btn" href="#">Continue Shopping</a>
+                                        <a class="primary-btn" href="#">Proceed to checkout</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--================End Cart Area =================-->
+{% endif %}
+
+
+{% endblock %}
+
+<script src="js/vendor/jquery-2.2.4.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4"
+	 crossorigin="anonymous"></script>
+	<script src="js/vendor/bootstrap.min.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.nice-select.min.js"></script>
+	<script src="js/jquery.sticky.js"></script>
+    <script src="js/nouislider.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<!--gmaps Js-->
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCjCGmQ0Uq4exrzdcL6rvxywDDOvfAu6eE"></script>
+	<script src="js/gmaps.min.js"></script>
+	<script src="js/main.js"></script>

@@ -3150,18 +3150,29 @@ label {
 
 .pagination {
   margin-top: 10px;
-  border-left: 1px solid #eee;
   border-radius: 0px; }
   .pagination a {
-    width: 40px;
+    width: 50px;
     line-height: 40px;
     text-align: center;
     display: inline-block;
     background: #fff; }
+    .pagination a.next-arrow {
+      width: 70px;
+    }
+    .pagination a.prev-arrow {
+      width: 80px;
+    }
     .pagination a.active {
       color: #fff; }
     .pagination a:hover {
       color: #fff; }
+    .pagination a.prev-arrow:hover i{
+      color: #fff;
+      transition: 0.4s; }
+    .pagination a.next-arrow:hover i{
+      color: #fff; 
+      transition: 0.4s;}
   .pagination .dot-dot {
     width: auto;
     background: transparent;

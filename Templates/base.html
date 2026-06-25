@@ -21,7 +21,7 @@
 		CSS
 		============================================= -->
     {% load static %}
-
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}">
 	<link rel="stylesheet" href="{% static 'css/linearicons.css' %}">
 	<link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
@@ -33,6 +33,29 @@
 	<link rel="stylesheet" href="{% static 'css/ion.rangeSlider.skinFlat.css' %}" />
 	<link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
 	<link rel="stylesheet" href="{% static 'css/main.css' %}">
+	<style>
+		.btn-success .hover-text {
+    display: none;
+}
+
+.btn-success:hover .default-text {
+    display: none;
+}
+
+.btn-success:hover .hover-text {
+    display: inline;
+}
+.pagination .disabled i {
+    color: #c0c0c0 !important;
+}
+.pagination a.disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    background: #eee;
+    color: #999;
+
+}
+	</style>
 </head>
 
 <body>
